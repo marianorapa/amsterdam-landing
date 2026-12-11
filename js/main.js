@@ -24,67 +24,47 @@ const REVIEWS = [
    - nombre: lo que se ve
    - img: foto de la tarjeta (solo en el primer nivel)
    - hijos: subcategorías (se pueden anidar todos los niveles que quieras)
-   TODO: las subcategorías de abajo son placeholders, corregirlas.
+   - hijos es opcional: sin hijos, la categoría va directo a sus productos.
    --------------------------------------------------------- */
 const CATALOG = [
-  { id: "relojes-marca", nombre: "Relojes por Marca", img: "img/cat-relojes-marca.jpg", hijos: [
-    { id: "casio", nombre: "Casio" },
-    { id: "mistral", nombre: "Mistral" },
-    { id: "tressa", nombre: "Tressa" },
-    { id: "knock-out", nombre: "Knock Out" },
-    { id: "prune", nombre: "Prüne" },
+  { id: "relojes", nombre: "Relojes", img: "img/cat-relojes-marca.jpg", hijos: [
+    { id: "por-marca", nombre: "Relojes por marca", hijos: [
+      { id: "casio", nombre: "Casio" },
+      { id: "knock-out", nombre: "Knock Out" },
+      { id: "mistral", nombre: "Mistral" },
+      { id: "prune", nombre: "Prüne" },
+      { id: "tressa", nombre: "Tressa" },
+    ]},
+    { id: "hombre", nombre: "Relojes de Hombre" },
+    { id: "mujer", nombre: "Relojes de Mujer" },
   ]},
-  { id: "relojes-hombre", nombre: "Relojes de Hombre", img: "img/cat-relojes-hombre.jpg", hijos: [
-    { id: "metalicos", nombre: "Metálicos" },
-    { id: "cuero", nombre: "Malla de cuero" },
-    { id: "digitales", nombre: "Digitales" },
-    { id: "deportivos", nombre: "Deportivos" },
-  ]},
-  { id: "relojes-mujer", nombre: "Relojes de Mujer", img: "img/cat-relojes-mujer.jpg", hijos: [
-    { id: "clasicos", nombre: "Clásicos" },
-    { id: "metalicos", nombre: "Metálicos" },
-    { id: "colores", nombre: "De colores" },
-    { id: "con-piedras", nombre: "Con piedras" },
+  { id: "abridores", nombre: "Abridores", img: "img/cat-abridores-oro.jpg", hijos: [
+    { id: "ch", nombre: "CH" },
+    { id: "lili", nombre: "Lili" },
+    { id: "plata-925", nombre: "Plata 925" },
   ]},
   { id: "despertadores", nombre: "Despertadores", img: "img/cat-despertadores.jpg", hijos: [
-    { id: "clasicos", nombre: "Clásicos" },
-    { id: "digitales", nombre: "Digitales" },
+    { id: "mistral", nombre: "Mistral" },
+    { id: "tressa", nombre: "Tressa" },
   ]},
-  { id: "cadenitas", nombre: "Cadenitas", img: "img/cat-cadenitas.jpg", hijos: [
-    { id: "con-dije", nombre: "Con dije" },
-    { id: "lisas", nombre: "Lisas" },
-    { id: "con-perlas", nombre: "Con perlas" },
-  ]},
-  { id: "esclavas", nombre: "Esclavas", img: "img/cat-esclavas.jpg", hijos: [
-    { id: "plata", nombre: "Plata" },
-    { id: "con-corazon", nombre: "Con corazón" },
-    { id: "lisas", nombre: "Lisas" },
-  ]},
-  { id: "abridores-oro", nombre: "Abridores de Oro", img: "img/cat-abridores-oro.jpg", hijos: [
-    { id: "bolitas", nombre: "Bolitas" },
-    { id: "figuras", nombre: "Figuras" },
-    { id: "perlas", nombre: "Perlas" },
-    { id: "recien-nacidos", nombre: "Recién nacidos" },
-  ]},
-  { id: "abridores-plata", nombre: "Abridores de Plata 925", img: "img/cat-abridores-plata.jpg", hijos: [
-    { id: "bolitas", nombre: "Bolitas" },
-    { id: "figuras", nombre: "Figuras", hijos: [
-      { id: "animales", nombre: "Animales" },
-      { id: "personajes", nombre: "Personajes" },
-      { id: "corazones-y-flores", nombre: "Corazones y flores" },
-    ]},
-    { id: "perlas", nombre: "Perlas" },
-  ]},
-  { id: "calculadoras", nombre: "Calculadoras", img: "img/cat-calculadoras.jpg", hijos: [
-    { id: "escritorio", nombre: "De escritorio" },
-    { id: "bolsillo", nombre: "De bolsillo" },
-    { id: "cientificas", nombre: "Científicas" },
-  ]},
-  { id: "radios", nombre: "Radios", img: "img/cat-radios.jpg", hijos: [
-    { id: "portatiles", nombre: "Portátiles" },
-    { id: "bolsillo", nombre: "De bolsillo" },
-    { id: "retro", nombre: "Retro" },
-  ]},
+  { id: "cadenitas", nombre: "Cadenitas", img: "img/cat-cadenitas.jpg" },
+  { id: "esclavas", nombre: "Esclavas", img: "img/cat-esclavas.jpg" },
+  { id: "calculadoras", nombre: "Calculadoras", img: "img/cat-calculadoras.jpg" },
+  { id: "radios", nombre: "Radios", img: "img/cat-radios.jpg" },
+];
+
+/* Tarjetas con foto de la home: cada una apunta a una ruta del CATALOG. */
+const HOME_CARDS = [
+  { nombre: "Relojes por Marca", img: "img/cat-relojes-marca.jpg", ruta: ["relojes", "por-marca"] },
+  { nombre: "Relojes de Hombre", img: "img/cat-relojes-hombre.jpg", ruta: ["relojes", "hombre"] },
+  { nombre: "Relojes de Mujer", img: "img/cat-relojes-mujer.jpg", ruta: ["relojes", "mujer"] },
+  { nombre: "Despertadores", img: "img/cat-despertadores.jpg", ruta: ["despertadores"] },
+  { nombre: "Cadenitas", img: "img/cat-cadenitas.jpg", ruta: ["cadenitas"] },
+  { nombre: "Esclavas", img: "img/cat-esclavas.jpg", ruta: ["esclavas"] },
+  { nombre: "Abridores de Oro", img: "img/cat-abridores-oro.jpg", ruta: ["abridores"] },
+  { nombre: "Abridores de Plata 925", img: "img/cat-abridores-plata.jpg", ruta: ["abridores", "plata-925"] },
+  { nombre: "Calculadoras", img: "img/cat-calculadoras.jpg", ruta: ["calculadoras"] },
+  { nombre: "Radios", img: "img/cat-radios.jpg", ruta: ["radios"] },
 ];
 
 /* Productos reales (opcional). La clave es la ruta de la categoría.
@@ -118,7 +98,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const catHash = (ids) => "#/catalogo" + (ids.length ? "/" + ids.join("/") : "");
 const cardLabel = (nombre) => nombre.replace(" ", "<br />"); // "Relojes<br />por Marca"
 const catCard = (c) =>
-  `<a href="${catHash([c.id])}" class="cat" style="background-image:url('${c.img}')"><span>${cardLabel(c.nombre)}</span></a>`;
+  `<a href="${catHash(c.ruta)}" class="cat" style="background-image:url('${c.img}')"><span>${cardLabel(c.nombre)}</span></a>`;
 
 // Devuelve { nodes:[...] } o null si la ruta no existe
 function resolve(ids) {
@@ -149,7 +129,7 @@ function productsFor(node, ids, tag) {
 }
 
 /* ---------- Home: tarjetas de categorías ---------- */
-document.getElementById("cat-grid").innerHTML = CATALOG.map(catCard).join("");
+document.getElementById("cat-grid").innerHTML = HOME_CARDS.map(catCard).join("");
 
 /* ---------- Vistas: home / catálogo ---------- */
 const homeEl = document.getElementById("home");
@@ -183,7 +163,7 @@ function renderCatalog(ids) {
   let body = "";
   if (!node) {
     // Catálogo completo: mismas tarjetas que la home
-    body = `<div class="cat-grid">${CATALOG.map(catCard).join("")}</div>`;
+    body = `<div class="cat-grid">${CATALOG.map((n) => catCard({ ...n, ruta: [n.id] })).join("")}</div>`;
   } else {
     // Chips: subcategorías del nodo, o sus hermanas si es una hoja
     const parent = nodes[nodes.length - 2];

@@ -9,7 +9,7 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 | Link de Mercado Libre (todos los botones de compra y categorías) | `js/main.js` → `MERCADO_LIBRE_URL` |
 | Link de Instagram | `js/main.js` → `INSTAGRAM_URL` |
 | Categorías y subcategorías (menú, tarjetas y catálogo) | `js/main.js` → objeto `CATALOG` (se pueden anidar niveles con `hijos`) |
-| Productos reales por subcategoría | `js/main.js` → objeto `PRODUCTS` (clave = ruta, ej. `relojes-hombre/digitales`); sin cargar, se muestran productos de ejemplo |
+| Productos reales por subcategoría | `js/main.js` → objeto `PRODUCTS` (clave = ruta, ej. `relojes/hombre`); sin cargar, se muestran productos de ejemplo |
 | Reseñas (agregar/quitar) | `js/main.js` → array `REVIEWS` |
 | Logo | reemplazar `img/logo.png` (se usa en header y footer) |
 | Fotos | Reemplazar los archivos en `img/` **con el mismo nombre** (ver lista abajo) |
