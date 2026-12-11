@@ -5,6 +5,8 @@
   --nude: #e8d9cc;
   --nude-2: #dcc7b6;
   --accent: #b08d72;
+  --brown: #aa7f66;
+  --brown-dark: #8a6250;
   --text: #2e2420;
   --muted: #6e5e55;
   --white: #fff;
@@ -56,9 +58,9 @@ a { color: inherit; text-decoration: none; }
 .logo img { height: 54px; width: auto; }
 .logo__script { font-family: var(--script); font-size: 2.1rem; }
 .logo__sub { font-family: var(--sans); font-weight: 700; letter-spacing: .35em; font-size: .75rem; margin-top: -2px; padding-left: .35em; }
-.nav { display: flex; gap: 2.2rem; font-family: var(--serif); font-size: 1.15rem; }
+.nav { display: flex; gap: 2.2rem; font-family: var(--serif); font-size: 1.15rem; color: var(--brown-dark); }
 .nav a:hover { color: var(--accent); }
-.header__cart { color: var(--text); display: flex; }
+.header__cart { color: var(--brown-dark); display: flex; }
 .header__cart:hover { color: var(--accent); }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; }
@@ -76,8 +78,8 @@ a { color: inherit; text-decoration: none; }
 .hero__slide::before { content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(250,244,238,.75) 0%, rgba(250,244,238,.3) 45%, transparent 70%); }
 .hero__content { position: relative; }
-.hero h1, .hero h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: .6rem; }
-.hero p { font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.5rem); margin-bottom: 1.5rem; }
+.hero h1, .hero h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: .6rem; color: var(--brown); }
+.hero p { color: var(--brown-dark); font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.5rem); margin-bottom: 1.5rem; }
 .hero__dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2; }
 
 /* ===== Dots ===== */
@@ -89,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Secciones ===== */
 .section { padding: 2.5rem 0; }
-.section-title { display: flex; align-items: center; gap: 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.6rem; text-align: center; }
+.section-title { display: flex; align-items: center; gap: 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.6rem; text-align: center; color: var(--brown); }
 .section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: var(--nude-2); }
 
 /* ===== Categorías ===== */
@@ -148,13 +150,13 @@ a { color: inherit; text-decoration: none; }
 .why__item { text-align: center; padding: .5rem 2rem; }
 .why__item + .why__item { border-left: 1px solid var(--nude-2); }
 .why__item svg { color: var(--accent); margin: 0 auto .6rem; }
-.why__item h4 { font-weight: 700; font-size: .95rem; letter-spacing: .03em; margin-bottom: .4rem; }
+.why__item h4 { color: var(--brown); font-weight: 700; font-size: .95rem; letter-spacing: .03em; margin-bottom: .4rem; }
 .why__item p { font-family: var(--serif); font-size: 1.05rem; color: var(--muted); }
 
 /* ===== Banner Mercado Libre ===== */
 .ml-banner { display: flex; align-items: center; gap: 2rem; background: var(--nude); border-radius: 40px; padding: 1.5rem 3rem; box-shadow: var(--shadow); }
 .ml-banner__logo { width: 80px; height: 56px; border-radius: 50%; background: #ffe600; display: grid; place-items: center; font-size: 1.8rem; flex-shrink: 0; }
-.ml-banner__text { flex: 1; border-left: 2px solid var(--text); padding-left: 2rem; font-family: var(--serif); }
+.ml-banner__text { color: var(--brown-dark); flex: 1; border-left: 2px solid var(--brown-dark); padding-left: 2rem; font-family: var(--serif); }
 .ml-banner__text h3 { font-weight: 600; font-size: 1.5rem; }
 .ml-banner__text p { font-size: 1.15rem; }
 .ml-banner .btn { background: var(--nude-2); }
@@ -164,7 +166,7 @@ a { color: inherit; text-decoration: none; }
 .footer { background: var(--nude); margin-top: 1.5rem; padding: 1.5rem 0 1rem; }
 .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .footer .logo { background: none; }
-.footer__nav { display: flex; gap: 2rem; font-family: var(--serif); font-size: 1.1rem; }
+.footer__nav { color: var(--brown-dark); display: flex; gap: 2rem; font-family: var(--serif); font-size: 1.1rem; }
 .footer__social { display: flex; align-items: center; gap: .8rem; font-family: var(--serif); font-size: 1.1rem; border-left: 1px solid var(--nude-2); padding-left: 2rem; }
 .footer__copy { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 1rem; }
 
