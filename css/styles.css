@@ -14,6 +14,7 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Lato", system-ui, sans-serif;
   --script: "Great Vibes", cursive;
+  --menu: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --shadow: 0 6px 20px rgba(120, 90, 70, 0.12);
 }
 
@@ -296,3 +297,16 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(0deg, rgba(246,236,227,.95), rgba(246,236,227,0)); }
 @media (max-width: 760px) { .mega { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mega, .mega__sub { transition: none; } }
+
+/* ===== Tipografía del menú: sans en mayúsculas con espaciado ===== */
+.nav, .nav__link { font-family: var(--menu); font-size: .82rem; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; }
+.nav { gap: 2.4rem; }
+.drawer__title { font-family: var(--menu); font-size: .9rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; }
+.drawer__item { font-family: var(--menu); font-size: .88rem; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; }
+.drawer__item--all { font-weight: 500; }
+.drawer__foot { font-family: var(--menu); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+.mega__label { font-family: var(--menu); font-weight: 600; letter-spacing: .16em; }
+.mega__row { font-family: var(--menu); font-size: .85rem; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; }
+.mega__sub .mega__row { font-size: .78rem; }
+.mega__row--all { font-style: normal; }
+.mega__feature span { font-family: var(--menu); font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; }
