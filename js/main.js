@@ -3,7 +3,7 @@
    ========================================================= */
 
 // TODO: link de la tienda de Mercado Libre (se aplica a todos los botones de compra)
-const MERCADO_LIBRE_URL = "#";
+const MERCADO_LIBRE_URL = "https://www.mercadolibre.com.ar/tienda/amsterdamarg";
 
 // TODO: link de Instagram, ej. "https://instagram.com/amsterdam.arg"
 const INSTAGRAM_URL = "#";
