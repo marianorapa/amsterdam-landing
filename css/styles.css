@@ -7,8 +7,8 @@
   --accent: #b08d72;
   --brown: #aa7f66;
   --brown-dark: #8a6250;
-  --text: #2e2420;
-  --muted: #6e5e55;
+  --text: #8a6250;
+  --muted: #8a6250;
   --white: #fff;
   --radius: 14px;
   --serif: "Cormorant Garamond", Georgia, serif;
@@ -91,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Secciones ===== */
 .section { padding: 2.5rem 0; }
-.section-title { display: flex; align-items: center; gap: 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.6rem; text-align: center; color: var(--brown); }
+.section-title { display: flex; align-items: center; gap: 1.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.6rem; text-align: center; color: var(--brown-dark); }
 .section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: var(--nude-2); }
 
 /* ===== Categorías ===== */
