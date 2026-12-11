@@ -2,10 +2,10 @@
    CONFIGURACIÓN: editá solo esta parte
    ========================================================= */
 
-// TODO: link de la tienda de Mercado Libre (se aplica a todos los botones de compra)
+// Link de la tienda de Mercado Libre (se aplica a todos los botones de compra)
 const MERCADO_LIBRE_URL = "https://www.mercadolibre.com.ar/tienda/amsterdamarg";
 
-// TODO: link de Instagram, ej. "https://instagram.com/amsterdam.arg"
+// Link de Instagram
 const INSTAGRAM_URL = "https://www.instagram.com/amsterdamarg/";
 
 // Reseñas: agregá o quitá objetos y el carrusel se arma solo.
@@ -16,11 +16,94 @@ const REVIEWS = [
   { nombre: "Clienta", estrellas: 5, texto: "Muy buena calidad y una atención increíble.", avatar: "img/avatar-3.jpg", foto: "img/review-3.jpg" },
 ];
 
+/* ---------------------------------------------------------
+   CATÁLOGO: una sola estructura para todo el sitio.
+   Alimenta: las tarjetas de la home, el menú lateral y las
+   páginas de catálogo/subcatálogo (#/catalogo/categoria/sub).
+   - id: va en la URL (sin espacios ni tildes)
+   - nombre: lo que se ve
+   - img: foto de la tarjeta (solo en el primer nivel)
+   - hijos: subcategorías (se pueden anidar todos los niveles que quieras)
+   TODO: las subcategorías de abajo son placeholders, corregirlas.
+   --------------------------------------------------------- */
+const CATALOG = [
+  { id: "relojes-marca", nombre: "Relojes por Marca", img: "img/cat-relojes-marca.jpg", hijos: [
+    { id: "casio", nombre: "Casio" },
+    { id: "mistral", nombre: "Mistral" },
+    { id: "tressa", nombre: "Tressa" },
+    { id: "knock-out", nombre: "Knock Out" },
+    { id: "prune", nombre: "Prüne" },
+  ]},
+  { id: "relojes-hombre", nombre: "Relojes de Hombre", img: "img/cat-relojes-hombre.jpg", hijos: [
+    { id: "metalicos", nombre: "Metálicos" },
+    { id: "cuero", nombre: "Malla de cuero" },
+    { id: "digitales", nombre: "Digitales" },
+    { id: "deportivos", nombre: "Deportivos" },
+  ]},
+  { id: "relojes-mujer", nombre: "Relojes de Mujer", img: "img/cat-relojes-mujer.jpg", hijos: [
+    { id: "clasicos", nombre: "Clásicos" },
+    { id: "metalicos", nombre: "Metálicos" },
+    { id: "colores", nombre: "De colores" },
+    { id: "con-piedras", nombre: "Con piedras" },
+  ]},
+  { id: "despertadores", nombre: "Despertadores", img: "img/cat-despertadores.jpg", hijos: [
+    { id: "clasicos", nombre: "Clásicos" },
+    { id: "digitales", nombre: "Digitales" },
+  ]},
+  { id: "cadenitas", nombre: "Cadenitas", img: "img/cat-cadenitas.jpg", hijos: [
+    { id: "con-dije", nombre: "Con dije" },
+    { id: "lisas", nombre: "Lisas" },
+    { id: "con-perlas", nombre: "Con perlas" },
+  ]},
+  { id: "esclavas", nombre: "Esclavas", img: "img/cat-esclavas.jpg", hijos: [
+    { id: "plata", nombre: "Plata" },
+    { id: "con-corazon", nombre: "Con corazón" },
+    { id: "lisas", nombre: "Lisas" },
+  ]},
+  { id: "abridores-oro", nombre: "Abridores de Oro", img: "img/cat-abridores-oro.jpg", hijos: [
+    { id: "bolitas", nombre: "Bolitas" },
+    { id: "figuras", nombre: "Figuras" },
+    { id: "perlas", nombre: "Perlas" },
+    { id: "recien-nacidos", nombre: "Recién nacidos" },
+  ]},
+  { id: "abridores-plata", nombre: "Abridores de Plata 925", img: "img/cat-abridores-plata.jpg", hijos: [
+    { id: "bolitas", nombre: "Bolitas" },
+    { id: "figuras", nombre: "Figuras", hijos: [
+      { id: "animales", nombre: "Animales" },
+      { id: "personajes", nombre: "Personajes" },
+      { id: "corazones-y-flores", nombre: "Corazones y flores" },
+    ]},
+    { id: "perlas", nombre: "Perlas" },
+  ]},
+  { id: "calculadoras", nombre: "Calculadoras", img: "img/cat-calculadoras.jpg", hijos: [
+    { id: "escritorio", nombre: "De escritorio" },
+    { id: "bolsillo", nombre: "De bolsillo" },
+    { id: "cientificas", nombre: "Científicas" },
+  ]},
+  { id: "radios", nombre: "Radios", img: "img/cat-radios.jpg", hijos: [
+    { id: "portatiles", nombre: "Portátiles" },
+    { id: "bolsillo", nombre: "De bolsillo" },
+    { id: "retro", nombre: "Retro" },
+  ]},
+];
+
+/* Productos reales (opcional). La clave es la ruta de la categoría.
+   Si una ruta no está acá, se muestran productos de ejemplo.
+   Ejemplo:
+   "relojes-hombre/metalicos": [
+     { nombre: "Casio MTP-1302", precio: "$ 85.000", img: "img/productos/mtp-1302.jpg", url: "https://articulo.mercadolibre.com.ar/..." },
+   ],
+*/
+const PRODUCTS = {};
+
 /* ========================================================= */
+
+const BASE_TITLE = document.title;
+const hasMl = () => MERCADO_LIBRE_URL && MERCADO_LIBRE_URL !== "#";
 
 // Links externos
 document.querySelectorAll(".ml-link").forEach((a) => {
-  if (MERCADO_LIBRE_URL !== "#") {
+  if (hasMl()) {
     a.href = MERCADO_LIBRE_URL;
     a.target = "_blank";
     a.rel = "noopener";
@@ -31,21 +114,267 @@ document.querySelectorAll(".ig-link").forEach((a) => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Menú mobile
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector(".nav");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("is-open");
-  toggle.setAttribute("aria-expanded", open);
-});
-nav.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
+/* ---------- Utilidades del catálogo ---------- */
+const catHash = (ids) => "#/catalogo" + (ids.length ? "/" + ids.join("/") : "");
+const cardLabel = (nombre) => nombre.replace(" ", "<br />"); // "Relojes<br />por Marca"
+const catCard = (c) =>
+  `<a href="${catHash([c.id])}" class="cat" style="background-image:url('${c.img}')"><span>${cardLabel(c.nombre)}</span></a>`;
 
-// "Leer más" de cuidado
+// Devuelve { nodes:[...] } o null si la ruta no existe
+function resolve(ids) {
+  let list = CATALOG;
+  const nodes = [];
+  for (const id of ids) {
+    const n = (list || []).find((x) => x.id === id);
+    if (!n) return null;
+    nodes.push(n);
+    list = n.hijos;
+  }
+  return { nodes };
+}
+
+function placeholdersFor(node, tag) {
+  return Array.from({ length: 8 }, (_, i) => ({
+    nombre: `${node.nombre} · Modelo ${i + 1}`,
+    precio: "$ 00.000",
+    tag,
+  }));
+}
+
+function productsFor(node, ids, tag) {
+  const key = ids.join("/");
+  if (PRODUCTS[key]) return PRODUCTS[key].map((p) => ({ ...p, tag }));
+  if (!node.hijos) return placeholdersFor(node, tag);
+  return node.hijos.flatMap((h) => productsFor(h, [...ids, h.id], h.nombre).slice(0, 4));
+}
+
+/* ---------- Home: tarjetas de categorías ---------- */
+document.getElementById("cat-grid").innerHTML = CATALOG.map(catCard).join("");
+
+/* ---------- Vistas: home / catálogo ---------- */
+const homeEl = document.getElementById("home");
+const catalogEl = document.getElementById("catalog");
+const catalogContent = document.getElementById("catalog-content");
+let inCatalog = false;
+
+function renderCatalog(ids) {
+  const r = resolve(ids);
+  const crumb = (label, href) => (href ? `<a href="${href}">${label}</a>` : `<span>${label}</span>`);
+
+  if (!r) {
+    catalogContent.innerHTML = `
+      <nav class="crumbs">${crumb("Inicio", "#inicio")}<i>›</i>${crumb("Catálogo", "#/catalogo")}</nav>
+      <h2 class="section-title"><span>No encontramos esa sección</span></h2>
+      <p class="catalog__empty"><a class="btn" href="#/catalogo">Ver todo el catálogo</a></p>`;
+    document.title = "Catálogo · Amsterdam ARG";
+    return;
+  }
+
+  const { nodes } = r;
+  const node = nodes[nodes.length - 1];
+  const title = node ? node.nombre : "Catálogo";
+
+  // Migas de pan
+  let crumbs = crumb("Inicio", "#inicio") + "<i>›</i>" + (node ? crumb("Catálogo", "#/catalogo") : crumb("Catálogo"));
+  nodes.forEach((n, i) => {
+    crumbs += "<i>›</i>" + (i === nodes.length - 1 ? crumb(n.nombre) : crumb(n.nombre, catHash(ids.slice(0, i + 1))));
+  });
+
+  let body = "";
+  if (!node) {
+    // Catálogo completo: mismas tarjetas que la home
+    body = `<div class="cat-grid">${CATALOG.map(catCard).join("")}</div>`;
+  } else {
+    // Chips: subcategorías del nodo, o sus hermanas si es una hoja
+    const parent = nodes[nodes.length - 2];
+    const owner = node.hijos ? node : parent;
+    const ownerIds = node.hijos ? ids : ids.slice(0, -1);
+    let chips = "";
+    if (owner && owner.hijos) {
+      chips =
+        `<div class="chips"><a class="chip${owner === node ? " is-active" : ""}" href="${catHash(ownerIds)}">Ver todo</a>` +
+        owner.hijos
+          .map((h) => `<a class="chip${h === node ? " is-active" : ""}" href="${catHash([...ownerIds, h.id])}">${h.nombre}</a>`)
+          .join("") +
+        "</div>";
+    }
+    const items = productsFor(node, ids, null);
+    body =
+      chips +
+      `<div class="prod-grid">${items
+        .map(
+          (p) => `
+        <article class="prod">
+          <div class="prod__img">${
+            p.img ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy" />` : "<span>Foto próximamente</span>"
+          }</div>
+          <div class="prod__info">
+            ${p.tag ? `<small>${p.tag}</small>` : ""}
+            <h3>${p.nombre}</h3>
+            <p class="prod__price">${p.precio || ""}</p>
+            <a class="btn btn--small" href="${hasMl() ? p.url || MERCADO_LIBRE_URL : "#/catalogo"}" ${hasMl() ? 'target="_blank" rel="noopener"' : ""}title="Comprar en Mercado Libre">Comprar <span aria-hidden="true">→</span></a>
+          </div>
+        </article>`
+        )
+        .join("")}</div>`;
+  }
+
+  catalogContent.innerHTML = `
+    <nav class="crumbs" aria-label="Ruta">${crumbs}</nav>
+    <h2 class="section-title"><span>${title}</span></h2>
+    ${body}`;
+  document.title = `${title} · Amsterdam ARG`;
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash || "");
+  if (h.startsWith("#/catalogo")) {
+    const ids = h.slice(2).split("/").slice(1).filter(Boolean);
+    renderCatalog(ids);
+    homeEl.hidden = true;
+    catalogEl.hidden = false;
+    catalogEl.classList.remove("view-in");
+    void catalogEl.offsetWidth; // reinicia la animación
+    catalogEl.classList.add("view-in");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    inCatalog = true;
+  } else {
+    const wasCatalog = inCatalog;
+    catalogEl.hidden = true;
+    homeEl.hidden = false;
+    inCatalog = false;
+    document.title = BASE_TITLE;
+    const target = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: wasCatalog ? "instant" : "smooth" });
+    } else if (wasCatalog) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- Menú lateral con navegación por niveles ---------- */
+(() => {
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("drawer-overlay");
+  const list = document.getElementById("drawer-list");
+  const title = document.getElementById("drawer-title");
+  const back = drawer.querySelector(".drawer__back");
+  const toggle = document.querySelector(".nav-toggle");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // level = [] (menú) | ["catalogo"] | ["catalogo", "cat", "sub", ...]
+  let level = [];
+  let busy = false;
+
+  const link = (label, href, all) =>
+    `<li><a class="drawer__item${all ? " drawer__item--all" : ""}" href="${href}">${label}</a></li>`;
+  const drill = (label, key) =>
+    `<li><button type="button" class="drawer__item" data-drill="${key}">${label}<i aria-hidden="true">›</i></button></li>`;
+
+  function itemsFor(lv) {
+    if (lv.length === 0) {
+      return [link("Inicio", "#inicio"), drill("Catálogo", "catalogo"), link("Sobre nosotros", "#nosotros"), link("Contacto", "#contacto")].join("");
+    }
+    const ids = lv.slice(1);
+    if (ids.length === 0) {
+      return (
+        link("Ver todo el catálogo", "#/catalogo", true) +
+        CATALOG.map((c) => (c.hijos ? drill(c.nombre, c.id) : link(c.nombre, catHash([c.id])))).join("")
+      );
+    }
+    const r = resolve(ids);
+    if (!r) return "";
+    const node = r.nodes[r.nodes.length - 1];
+    return (
+      link(`Ver todo ${node.nombre}`, catHash(ids), true) +
+      (node.hijos || [])
+        .map((h) => (h.hijos ? drill(h.nombre, [...ids, h.id].join("/")) : link(h.nombre, catHash([...ids, h.id]))))
+        .join("")
+    );
+  }
+
+  function titleFor(lv) {
+    if (lv.length === 0) return "Menú";
+    if (lv.length === 1) return "Catálogo";
+    const r = resolve(lv.slice(1));
+    return r ? r.nodes[r.nodes.length - 1].nombre : "Catálogo";
+  }
+
+  function paint() {
+    list.innerHTML = itemsFor(level);
+    title.textContent = titleFor(level);
+    back.hidden = level.length === 0;
+  }
+
+  // Cambia de nivel con efecto: la lista sale y la nueva entra
+  function goTo(newLevel, dir) {
+    if (busy) return;
+    busy = true;
+    const out = list.animate(
+      [{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-dir * 28}px)` }],
+      { duration: reduce ? 0 : 150, easing: "ease-in", fill: "forwards" }
+    );
+    out.onfinish = () => {
+      level = newLevel;
+      paint();
+      out.cancel();
+      const inn = list.animate(
+        [{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "translateX(0)" }],
+        { duration: reduce ? 0 : 220, easing: "ease-out" }
+      );
+      inn.onfinish = () => (busy = false);
+    };
+  }
+
+  function open(startLevel) {
+    level = startLevel || [];
+    paint();
+    drawer.classList.add("is-open");
+    overlay.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("no-scroll");
+    drawer.querySelector(".drawer__close").focus();
+  }
+  function close() {
+    drawer.classList.remove("is-open");
+    overlay.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("no-scroll");
+  }
+
+  toggle.addEventListener("click", () => open([]));
+  document.querySelectorAll("[data-open-drawer]").forEach((b) =>
+    b.addEventListener("click", () => open(["catalogo"]))
+  );
+  overlay.addEventListener("click", close);
+  drawer.querySelector(".drawer__close").addEventListener("click", close);
+  back.addEventListener("click", () => goTo(level.slice(0, -1), -1));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      close();
+      toggle.focus();
+    }
+  });
+  list.addEventListener("click", (e) => {
+    const drillBtn = e.target.closest("[data-drill]");
+    if (drillBtn) {
+      const key = drillBtn.dataset.drill;
+      goTo(key === "catalogo" ? ["catalogo"] : ["catalogo", ...key.split("/")], 1);
+      return;
+    }
+    if (e.target.closest("a")) close(); // navega y cierra
+  });
+  drawer.querySelector(".drawer__foot").addEventListener("click", (e) => {
+    if (e.target.closest("a")) close();
+  });
+})();
+
+/* "Leer más" de cuidado */
 document.querySelectorAll("[data-open]").forEach((btn) =>
   btn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -55,7 +384,7 @@ document.querySelectorAll("[data-open]").forEach((btn) =>
   })
 );
 
-// Swipe helper
+/* ---------- Carruseles ---------- */
 function onSwipe(el, onLeft, onRight) {
   let x0 = null;
   el.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
@@ -79,7 +408,7 @@ function makeDots(container, count, onClick) {
   });
 }
 
-// ---------- Hero carousel ----------
+// Hero
 (() => {
   const hero = document.querySelector(".hero");
   const slides = [...hero.querySelectorAll(".hero__slide")];
@@ -101,7 +430,7 @@ function makeDots(container, count, onClick) {
   restart();
 })();
 
-// ---------- Reviews carousel ----------
+// Reseñas
 (() => {
   const track = document.getElementById("reviews-track");
   const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);

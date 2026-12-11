@@ -15,15 +15,15 @@
   <!-- ============ HEADER ============ -->
   <header class="header" id="top">
     <div class="container header__inner">
-      <a href="#inicio" class="logo"><img src="img/logo.png" alt="Amsterdam ARG" /></a>
-
-      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span><span></span>
       </button>
 
+      <a href="#inicio" class="logo"><img src="img/logo.png" alt="Amsterdam ARG" /></a>
+
       <nav class="nav" aria-label="Principal">
         <a href="#inicio">Inicio</a>
-        <a href="#categorias">Categorías</a>
+        <button type="button" class="nav__link" data-open-drawer="catalogo" aria-controls="drawer">Catálogo</button>
         <a href="#nosotros">Sobre nosotros</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -35,7 +35,28 @@
     </div>
   </header>
 
+  <!-- ============ MENÚ LATERAL (se arma desde CATALOG en js/main.js) ============ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+    <div class="drawer__head">
+      <button type="button" class="drawer__back" aria-label="Volver" hidden>‹</button>
+      <span class="drawer__title" id="drawer-title">Menú</span>
+      <button type="button" class="drawer__close" aria-label="Cerrar menú">✕</button>
+    </div>
+    <div class="drawer__body"><ul class="drawer__list" id="drawer-list"></ul></div>
+    <div class="drawer__foot">
+      <a href="#" class="ml-link">Mercado Libre</a>
+      <a href="#" class="ig-link" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </aside>
+
   <main>
+    <!-- ============ VISTA CATÁLOGO / SUBCATÁLOGO (ruta #/catalogo/...) ============ -->
+    <section class="section catalog" id="catalog" hidden>
+      <div class="container" id="catalog-content"></div>
+    </section>
+
+    <div id="home">
     <!-- ============ HERO (carrusel) ============ -->
     <section class="hero" id="inicio">
       <div class="hero__track">
@@ -65,22 +86,10 @@
     </section>
 
     <!-- ============ CATEGORÍAS ============ -->
-    <!-- TODO: cada categoría puede apuntar a su sección en Mercado Libre (cambiar href="#") -->
-    <section class="section" id="categorias">
+        <section class="section" id="categorias">
       <div class="container">
         <h2 class="section-title"><span>Nuestras Categorías</span></h2>
-        <div class="cat-grid">
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-marca.jpg')"><span>Relojes<br />por Marca</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-hombre.jpg')"><span>Relojes<br />de Hombre</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-mujer.jpg')"><span>Relojes<br />de Mujer</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-despertadores.jpg')"><span>Despertadores</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-cadenitas.jpg')"><span>Cadenitas</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-esclavas.jpg')"><span>Esclavas</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-abridores-oro.jpg')"><span>Abridores<br />de Oro</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-abridores-plata.jpg')"><span>Abridores<br />de Plata 925</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-calculadoras.jpg')"><span>Calculadoras</span></a>
-          <a href="#" class="cat ml-link" style="background-image:url('img/cat-radios.jpg')"><span>Radios</span></a>
-        </div>
+        <div class="cat-grid" id="cat-grid"><!-- se arma desde CATALOG en js/main.js --></div>
       </div>
     </section>
 
@@ -91,7 +100,7 @@
           <h3>Aritos abridores<br />para recién nacidos</h3>
           <svg class="promo__heart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
           <p>Pequeños detalles,<br />grandes recuerdos.</p>
-          <a href="#" class="btn btn--small ml-link">Descubrilos <span aria-hidden="true">→</span></a>
+          <a href="#/catalogo/abridores-oro" class="btn btn--small">Descubrilos <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <article class="promo promo--right" style="background-image:url('img/promo-cuidado.jpg')">
@@ -168,6 +177,7 @@
         </div>
       </div>
     </section>
+      </div><!-- /#home -->
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -176,7 +186,7 @@
       <a href="#inicio" class="logo"><img src="img/logo.png" alt="Amsterdam ARG" /></a>
       <nav class="footer__nav">
         <a href="#inicio">Inicio</a>
-        <a href="#categorias">Categorías</a>
+        <a href="#/catalogo">Catálogo</a>
         <a href="#nosotros">Sobre nosotros</a>
         <a href="#contacto">Contacto</a>
       </nav>
