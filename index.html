@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amsterdam ARG · Relojes, joyas y mucho más</title>
+  <meta name="description" content="Relojes, joyas, despertadores, calculadoras y radios. Calidad, estilo y confianza en un solo lugar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <!-- LOGO: cuando tengas el logo, reemplazá este bloque por:
+           <a href="#inicio" class="logo"><img src="img/logo.png" alt="Amsterdam ARG" /></a> -->
+      <a href="#inicio" class="logo" aria-label="Amsterdam ARG">
+        <span class="logo__script">Amsterdam</span>
+        <span class="logo__sub">ARG</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#nosotros">Sobre nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <!-- TODO: link a la tienda de Mercado Libre -->
+      <a href="#" class="header__cart ml-link" aria-label="Ir a la tienda en Mercado Libre">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO (carrusel) ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__track">
+        <div class="hero__slide is-active" style="background-image:url('img/hero-1.jpg')">
+          <div class="container hero__content">
+            <h1>Relojes, joyas y<br />mucho más...</h1>
+            <p>Calidad, estilo y confianza<br />en un solo lugar.</p>
+            <a href="#" class="btn ml-link">Comprar ahora <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero__slide" style="background-image:url('img/hero-2.jpg')">
+          <div class="container hero__content">
+            <h2>Relojes para<br />cada momento</h2>
+            <p>Las mejores marcas,<br />con garantía oficial.</p>
+            <a href="#categorias" class="btn">Ver categorías <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero__slide" style="background-image:url('img/hero-3.jpg')">
+          <div class="container hero__content">
+            <h2>Joyas que<br />cuentan historias</h2>
+            <p>Cadenitas, esclavas y abridores<br />de plata 925.</p>
+            <a href="#" class="btn ml-link">Comprar ahora <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dots hero__dots" role="tablist" aria-label="Diapositivas"></div>
+    </section>
+
+    <!-- ============ CATEGORÍAS ============ -->
+    <!-- TODO: cada categoría puede apuntar a su sección en Mercado Libre (cambiar href="#") -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <h2 class="section-title"><span>Nuestras Categorías</span></h2>
+        <div class="cat-grid">
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-marca.jpg')"><span>Relojes<br />por Marca</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-hombre.jpg')"><span>Relojes<br />de Hombre</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-relojes-mujer.jpg')"><span>Relojes<br />de Mujer</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-despertadores.jpg')"><span>Despertadores</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-cadenitas.jpg')"><span>Cadenitas</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-esclavas.jpg')"><span>Esclavas</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-abridores-marca.jpg')"><span>Abridores<br />por Marca</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-abridores-plata.jpg')"><span>Abridores<br />de Plata 925</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-calculadoras.jpg')"><span>Calculadoras</span></a>
+          <a href="#" class="cat ml-link" style="background-image:url('img/cat-radios.jpg')"><span>Radios</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROMOS ============ -->
+    <section class="promos container">
+      <article class="promo promo--left" style="background-image:url('img/promo-recien-nacidos.jpg')">
+        <div class="promo__text">
+          <h3>Aritos abridores<br />para recién nacidos</h3>
+          <svg class="promo__heart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <p>Pequeños detalles,<br />grandes recuerdos.</p>
+          <a href="#" class="btn btn--small ml-link">Descubrilos <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="promo promo--right" style="background-image:url('img/promo-cuidado.jpg')">
+        <div class="promo__text">
+          <h3>Cuidado de tus relojes y joyas</h3>
+          <p>Consejos y recomendaciones para que tus accesorios se mantengan como nuevos.</p>
+          <a href="#cuidado" class="btn btn--small" data-open="cuidado">Leer más <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Consejos de cuidado (se despliega con "Leer más") -->
+    <section class="container care" id="cuidado" hidden>
+      <h3>Consejos para cuidar tus relojes y joyas</h3>
+      <ul>
+        <li>Evitá el contacto con perfumes, cremas y productos de limpieza.</li>
+        <li>Guardá cada pieza por separado, en un lugar seco, para que no se rayen.</li>
+        <li>Limpiá la plata con un paño suave y seco.</li>
+        <li>Si tu reloj no es sumergible, evitá mojarlo o usarlo en la ducha.</li>
+      </ul>
+    </section>
+
+    <!-- ============ RESEÑAS (carrusel) ============ -->
+    <!-- Para agregar reseñas, editá el array REVIEWS en js/main.js -->
+    <section class="section reviews">
+      <div class="container">
+        <h2 class="section-title"><span>Reseñas de nuestros clientes</span></h2>
+        <div class="carousel">
+          <button class="carousel__arrow carousel__arrow--prev" aria-label="Anterior">‹</button>
+          <div class="carousel__viewport">
+            <div class="carousel__track" id="reviews-track"></div>
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" aria-label="Siguiente">›</button>
+        </div>
+        <div class="dots reviews__dots"></div>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ ELEGIRNOS / SOBRE NOSOTROS ============ -->
+    <section class="section why" id="nosotros">
+      <div class="container">
+        <h2 class="section-title"><span>¿Por qué elegir Amsterdam ARG?</span></h2>
+        <div class="why__grid">
+          <div class="why__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            <h4>GARANTÍA OFICIAL</h4>
+            <p>Cada una de las marcas que ofrecemos lleva su garantía, para brindar seguridad en tu compra.</p>
+          </div>
+          <div class="why__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10M8 5l8 4"/></svg>
+            <h4>CLIENTES CONFORMES</h4>
+            <p>Stock permanente, despacho de pedidos a tiempo. 📦</p>
+          </div>
+          <div class="why__item">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <h4>NUESTRA MISIÓN</h4>
+            <p>Queremos brindar productos de excelente calidad, tanto a proveedores como consumidores y actualizarnos constantemente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MERCADO LIBRE / CONTACTO ============ -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="ml-banner">
+          <div class="ml-banner__logo" aria-hidden="true">🤝</div>
+          <div class="ml-banner__text">
+            <h3>Mercado Libre como único acceso de compra</h3>
+            <p>Comprá de forma segura y sencilla.</p>
+          </div>
+          <!-- TODO: link a la tienda de Mercado Libre -->
+          <a href="#" class="btn btn--big ml-link">Ingresá ahora <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="logo" aria-label="Amsterdam ARG">
+        <span class="logo__script">Amsterdam</span>
+        <span class="logo__sub">ARG</span>
+      </a>
+      <nav class="footer__nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#nosotros">Sobre nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <!-- TODO: usuario de Instagram, ej. https://instagram.com/amsterdam.arg -->
+      <a href="#" class="footer__social ig-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span>Seguinos en redes</span>
+      </a>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> Amsterdam ARG</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
