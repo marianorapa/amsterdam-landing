@@ -9,7 +9,7 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 | Link de Mercado Libre (todos los botones de compra y categorías) | `js/main.js` → `MERCADO_LIBRE_URL` |
 | Link de Instagram | `js/main.js` → `INSTAGRAM_URL` |
 | Reseñas (agregar/quitar) | `js/main.js` → array `REVIEWS` |
-| Logo | `index.html`, bloque marcado `LOGO` (header y footer): subir `img/logo.png` y reemplazar el texto por `<img>` |
+| Logo | reemplazar `img/logo.png` (se usa en header y footer) |
 | Fotos | Reemplazar los archivos en `img/` **con el mismo nombre** (ver lista abajo) |
 | Textos | `index.html` |
 
@@ -24,7 +24,7 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 
 - [x] URL de la tienda de Mercado Libre (cargada)
 - [x] Usuario de Instagram (cargado)
-- [ ] Logo
+- [x] Logo (cargado)
 - [ ] Datos de contacto (WhatsApp / mail), si se quieren mostrar
 - [ ] Fotos reales
 - [ ] Links por categoría en Mercado Libre (opcional; hoy todas van a la tienda)
