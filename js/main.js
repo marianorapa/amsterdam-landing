@@ -6,7 +6,7 @@
 const MERCADO_LIBRE_URL = "https://www.mercadolibre.com.ar/tienda/amsterdamarg";
 
 // TODO: link de Instagram, ej. "https://instagram.com/amsterdam.arg"
-const INSTAGRAM_URL = "#";
+const INSTAGRAM_URL = "https://www.instagram.com/amsterdamarg/";
 
 // Reseñas: agregá o quitá objetos y el carrusel se arma solo.
 // foto = foto del producto, avatar = foto de la persona (opcional)

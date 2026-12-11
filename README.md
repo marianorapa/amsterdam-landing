@@ -23,7 +23,7 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 ## Pendiente
 
 - [x] URL de la tienda de Mercado Libre (cargada)
-- [ ] Usuario de Instagram
+- [x] Usuario de Instagram (cargado)
 - [ ] Logo
 - [ ] Datos de contacto (WhatsApp / mail), si se quieren mostrar
 - [ ] Fotos reales
