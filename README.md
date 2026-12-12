@@ -17,7 +17,7 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 
 ## Fotos (placeholders a reemplazar)
 
-- Hero (3 fotos fijas, verticales/cuadrada): `hero-mistral.jpg`, `hero-tressa.jpg`, `hero-familia.jpg`
+- Hero (5 fotos fijas): `hero-tressa.jpg`, `hero-mistral.jpg`, `hero-familia.jpg`, `hero-perlas.jpg`, `hero-ch.jpg`
 - Categorías (cuadradas, 600×600): `cat-relojes-marca.jpg`, `cat-relojes-hombre.jpg`, `cat-relojes-mujer.jpg`, `cat-despertadores.jpg`, `cat-cadenitas.jpg`, `cat-esclavas.jpg`, `cat-abridores-oro.jpg`, `cat-abridores-plata.jpg`, `cat-calculadoras.jpg`, `cat-radios.jpg`
 - Promos (900×560): `promo-recien-nacidos.jpg`, `promo-cuidado.jpg`
 - Reseñas: `review-1..3.jpg` (producto), `avatar-1..3.jpg` (persona)

@@ -71,25 +71,29 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Hero: fotos fijas juntas (anchos distintos, claras y cálidas) ===== */
 .hero { position: relative; background: var(--bg-2); }
-.hero__grid { display: grid; grid-template-columns: 1fr .85fr 1.35fr; height: clamp(500px, 52vw, 720px); }
-.hero__photo { margin: 0; overflow: hidden; background: var(--nude); }
+.hero__grid { position: relative; display: grid; grid-template-columns: 1fr .85fr 1.35fr; height: clamp(520px, 54vw, 740px); }
+.hero__right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.7fr 1fr; min-width: 0; }
+.hero__photo { margin: 0; overflow: hidden; background: var(--nude); min-width: 0; min-height: 0; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero__photo--mistral img { object-position: 48% 45%; }  /* que se vea el reloj */
 .hero__photo--tressa img { object-position: 55% 55%; }   /* que se vea el reloj */
-.hero__photo--familia img { object-position: 50% 30%; }  /* que se vean las caras */
-/* capa clara y cálida desde abajo (no oscurece las fotos) */
-.hero__grid { position: relative; }
+.hero__photo--mistral img { object-position: 48% 32%; }  /* que se vea el reloj */
+.hero__photo--familia { grid-column: 1 / 3; }
+/* acercamiento para que se luzcan los aritos de la nena y del bebé */
+.hero__photo--familia img { object-position: 50% 42%; transform: scale(1.22); transform-origin: 46% 46%; }
+.hero__photo--perlas img { object-position: 50% 40%; }
+.hero__photo--ch img { object-position: 50% 55%; }
+/* capa clara y cálida desde abajo, solo bajo el título (no oscurece las fotos) */
 .hero__grid::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; pointer-events: none;
+  content: ""; position: absolute; left: 0; bottom: 0; width: 57.8%; height: 55%; pointer-events: none;
   background: linear-gradient(0deg, rgba(250, 244, 238, .94) 0%, rgba(250, 244, 238, .75) 38%, rgba(250, 244, 238, 0) 100%);
 }
 .hero__content {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  position: absolute; left: 0; bottom: 0; width: 57.8%; z-index: 1;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 0 1rem 2.2rem; color: var(--brown-dark);
+  padding: 0 1.5rem 2.2rem; color: var(--brown-dark);
 }
-.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.08; margin-bottom: .5rem; color: var(--brown-dark); }
-.hero p { font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.35rem); margin-bottom: 1.2rem; color: var(--brown-dark); }
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; margin-bottom: .5rem; color: var(--brown-dark); }
+.hero p { font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 1.2rem; color: var(--brown-dark); }
 .hero .btn { background: var(--nude); }
 .hero .btn:hover { background: var(--nude-2); }
 
@@ -361,9 +365,14 @@ a { color: inherit; text-decoration: none; }
 
 
 @media (max-width: 760px) {
-  .hero__grid { grid-template-columns: 1fr 1fr; height: auto; }
+  /* celular: familia arriba, título, y después las demás fotos en pares */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero__grid, .hero__right { display: contents; }
   .hero__grid::after { display: none; }
-  .hero__photo--familia { order: -1; grid-column: 1 / 3; aspect-ratio: 1 / 1; }
-  .hero__photo--mistral, .hero__photo--tressa { aspect-ratio: 3 / 4; }
-  .hero__content { position: static; padding: 1.6rem 1rem 1.8rem; background: var(--bg); }
+  .hero__photo--familia { order: 1; grid-column: 1 / 3; aspect-ratio: 1 / 1; }
+  .hero__content { order: 2; grid-column: 1 / 3; position: static; width: auto; padding: 1.6rem 1rem 1.8rem; background: var(--bg); }
+  .hero__photo--perlas { order: 3; aspect-ratio: 1 / 1; }
+  .hero__photo--ch { order: 4; aspect-ratio: 1 / 1; }
+  .hero__photo--tressa { order: 5; aspect-ratio: 3 / 4; }
+  .hero__photo--mistral { order: 6; aspect-ratio: 3 / 4; }
 }
