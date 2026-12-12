@@ -249,31 +249,28 @@ route();
   let level = [];
   let busy = false;
 
-  const link = (label, href, all) =>
-    `<li><a class="drawer__item${all ? " drawer__item--all" : ""}" href="${href}">${label}</a></li>`;
-  const drill = (label, key) =>
-    `<li><button type="button" class="drawer__item" data-drill="${key}">${label}<i aria-hidden="true">›</i></button></li>`;
+  // Tocar el nombre navega a esa vista; el chevron › baja al siguiente nivel
+  const link = (label, href) => `<li><a class="drawer__item" href="${href}">${label}</a></li>`;
+  const drill = (label, href, key) =>
+    `<li class="drawer__row"><a class="drawer__item" href="${href}">${label}</a><button type="button" class="drawer__more" data-drill="${key}" aria-label="Ver subcategorías de ${label}">›</button></li>`;
 
   function itemsFor(lv) {
     if (lv.length === 0) {
-      return [link("Inicio", "#inicio"), drill("Catálogo", "catalogo"), link("Sobre nosotros", "#nosotros"), link("Contacto", "#contacto")].join("");
+      return [link("Inicio", "#inicio"), drill("Catálogo", "#/catalogo", "catalogo"), link("Sobre nosotros", "#nosotros"), link("Contacto", "#contacto")].join("");
     }
     const ids = lv.slice(1);
     if (ids.length === 0) {
-      return (
-        link("Ver todo el catálogo", "#/catalogo", true) +
-        CATALOG.map((c) => (c.hijos ? drill(c.nombre, c.id) : link(c.nombre, catHash([c.id])))).join("")
-      );
+      return CATALOG.map((c) => (c.hijos ? drill(c.nombre, catHash([c.id]), c.id) : link(c.nombre, catHash([c.id])))).join("");
     }
     const r = resolve(ids);
     if (!r) return "";
     const node = r.nodes[r.nodes.length - 1];
-    return (
-      link(`Ver todo ${node.nombre}`, catHash(ids), true) +
-      (node.hijos || [])
-        .map((h) => (h.hijos ? drill(h.nombre, [...ids, h.id].join("/")) : link(h.nombre, catHash([...ids, h.id]))))
-        .join("")
-    );
+    return (node.hijos || [])
+      .map((h) => {
+        const p = [...ids, h.id];
+        return h.hijos ? drill(h.nombre, catHash(p), p.join("/")) : link(h.nombre, catHash(p));
+      })
+      .join("");
   }
 
   function titleFor(lv) {
@@ -354,78 +351,92 @@ route();
   });
 })();
 
-/* ---------- Panel de catálogo en compu (acordeón) ---------- */
+/* ---------- Panel de catálogo en compu (se abre con hover) ---------- */
 (() => {
+  const header = document.querySelector(".header");
   const mega = document.getElementById("mega");
   const toggle = document.getElementById("mega-toggle");
   const list = document.getElementById("mega-list");
   const img = document.getElementById("mega-img");
+  let closeTimer;
 
+  // Cada fila es un link a su vista "ver todo"; las que tienen hijos se despliegan con hover
   const rows = (nodes, ids) =>
     nodes
       .map((n) => {
         const path = [...ids, n.id];
         if (!n.hijos) return `<li><a class="mega__row" href="${catHash(path)}">${n.nombre}</a></li>`;
         return `<li class="mega__node" ${ids.length === 0 ? `data-img="${n.img || ""}"` : ""}>
-          <button type="button" class="mega__row" aria-expanded="false">${n.nombre}<i aria-hidden="true">+</i></button>
-          <div class="mega__sub"><ul>
-            <li><a class="mega__row mega__row--all" href="${catHash(path)}">Ver todo</a></li>
-            ${rows(n.hijos, path)}
-          </ul></div>
+          <a class="mega__row" href="${catHash(path)}">${n.nombre}<i aria-hidden="true">+</i></a>
+          <div class="mega__sub"><ul>${rows(n.hijos, path)}</ul></div>
         </li>`;
       })
       .join("");
   list.innerHTML = rows(CATALOG, []);
 
-  function open() {
+  const open = () => {
+    clearTimeout(closeTimer);
     mega.classList.add("is-open");
+    header.classList.add("has-mega");
     toggle.setAttribute("aria-expanded", "true");
-  }
-  function close() {
+  };
+  const close = () => {
+    clearTimeout(closeTimer);
     mega.classList.remove("is-open");
+    header.classList.remove("has-mega");
     toggle.setAttribute("aria-expanded", "false");
-  }
-  toggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    mega.classList.contains("is-open") ? close() : open();
-  });
+  };
+  // Pequeño retraso para que no se cierre al cruzar del header al panel
+  const closeSoon = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(close, 180);
+  };
 
-  // Acordeón: abre uno por nivel, "+" pasa a "×"
-  list.addEventListener("click", (e) => {
-    const btn = e.target.closest("button.mega__row");
-    if (btn) {
-      const li = btn.parentElement;
-      const willOpen = !li.classList.contains("is-open");
-      li.parentElement.querySelectorAll(":scope > .mega__node.is-open").forEach((o) => {
-        [o, ...o.querySelectorAll(".mega__node.is-open")].forEach((x) => {
-          x.classList.remove("is-open");
-          x.querySelector(":scope > button").setAttribute("aria-expanded", "false");
-        });
-      });
-      if (willOpen) {
-        li.classList.add("is-open");
-        btn.setAttribute("aria-expanded", "true");
-      }
-      if (li.dataset.img) img.src = li.dataset.img;
-      return;
-    }
-    if (e.target.closest("a")) close();
-  });
+  const closeNode = (li) =>
+    [li, ...li.querySelectorAll(".mega__node.is-open")].forEach((x) => x.classList.remove("is-open"));
+
+  toggle.addEventListener("mouseenter", open);
+  toggle.addEventListener("focus", open);
+  header.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+  header.addEventListener("mouseleave", closeSoon);
+  // Al pasar por otro item del menú, se cierra
+  document.querySelectorAll(".nav > a:not(#mega-toggle), .logo, .header__cart").forEach((el) => el.addEventListener("mouseenter", close));
+
+  // Hover en una fila: abre su submenú y cierra los hermanos abiertos
+  let nodeTimer;
   list.addEventListener("mouseover", (e) => {
-    const li = e.target.closest(".mega__node[data-img]");
-    if (li && li.dataset.img && !img.src.endsWith(li.dataset.img)) img.src = li.dataset.img;
+    const row = e.target.closest(".mega__row");
+    if (!row) return;
+    clearTimeout(nodeTimer);
+    // pequeño retraso para no abrir/cerrar al cruzar filas rápido
+    nodeTimer = setTimeout(() => {
+      const li = row.parentElement;
+      li.parentElement.querySelectorAll(":scope > .mega__node.is-open").forEach((o) => o !== li && closeNode(o));
+      if (li.classList.contains("mega__node")) li.classList.add("is-open");
+      const top = row.closest(".mega__list > li");
+      if (top && top.dataset.img && !img.src.endsWith(top.dataset.img)) img.src = top.dataset.img;
+    }, 110);
   });
+  list.addEventListener("mouseleave", () => clearTimeout(nodeTimer));
+
+  list.addEventListener("click", (e) => e.target.closest("a") && close());
   mega.querySelector(".mega__feature").addEventListener("click", close);
-  document.addEventListener("click", (e) => {
-    if (mega.classList.contains("is-open") && !mega.contains(e.target)) close();
-  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && mega.classList.contains("is-open")) {
       close();
-      toggle.focus();
+      toggle.blur();
     }
   });
   window.addEventListener("hashchange", close);
+})();
+
+/* ---------- Header transparente (compu): sólido al hacer scroll o fuera de la home ---------- */
+(() => {
+  const header = document.querySelector(".header");
+  const update = () => header.classList.toggle("is-solid", inCatalog || window.scrollY > 40);
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("hashchange", update);
+  update();
 })();
 
 /* "Leer más" de cuidado */

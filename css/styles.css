@@ -313,3 +313,43 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Títulos de sección: EB Garamond en mayúsculas ===== */
 .section-title { font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.1rem, 2.1vw, 1.5rem); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ===== Drawer: nombre + chevron ===== */
+.drawer__row { display: flex; border-bottom: 1px solid var(--bg-2); }
+.drawer__row .drawer__item { border-bottom: 0; flex: 1; }
+.drawer__more { background: none; border: 0; border-left: 1px solid var(--bg-2); width: 58px; font-size: 1.6rem; color: var(--brown); cursor: pointer; }
+.drawer__more:hover { background: var(--bg-2); }
+
+/* ===== Panel de catálogo: plano, sin sombras ===== */
+.mega { box-shadow: none; }
+.mega__feature { box-shadow: none; }
+.mega__row { text-decoration: none; }
+.mega__row i { flex-shrink: 0; }
+
+/* ===== Header transparente en compu ===== */
+@media (min-width: 761px) {
+  .header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: transparent; border-bottom: 1px solid transparent;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    transition: background .3s ease, border-color .3s ease;
+  }
+  .header::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 130px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(70, 45, 35, .38), rgba(70, 45, 35, 0));
+    transition: opacity .3s ease;
+  }
+  .header .nav, .header .nav__link, .header .header__cart { color: #fff; transition: color .3s ease; }
+  .header .logo img { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .75)); transition: filter .3s ease; }
+  .header:hover, .header.is-solid, .header.has-mega { background: #fff; border-bottom-color: var(--nude); }
+  .header:hover::before, .header.is-solid::before, .header.has-mega::before { opacity: 0; }
+  .header:hover .nav, .header:hover .nav__link, .header:hover .header__cart,
+  .header.is-solid .nav, .header.is-solid .nav__link, .header.is-solid .header__cart,
+  .header.has-mega .nav, .header.has-mega .nav__link, .header.has-mega .header__cart { color: var(--brown-dark); }
+  .header:hover .logo img, .header.is-solid .logo img, .header.has-mega .logo img { filter: none; }
+  .header .nav a:hover, .header .nav__link:hover { color: var(--brown); }
+  .mega { background: #fff; border-bottom: 1px solid var(--nude); }
+  .catalog { padding-top: calc(72px + 2.5rem); }
+}
+
+@media (min-width: 761px) { .mega__inner { min-height: 440px; } }
