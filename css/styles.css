@@ -372,3 +372,22 @@ a { color: inherit; text-decoration: none; }
   .hero__photo--familia { order: 4; aspect-ratio: 3 / 4; }
   .hero__photo--mistral img { object-position: 48% 42%; }
 }
+
+/* ===== Promo abridores: foto a la izquierda con borde difuminado ===== */
+.promo--left { background: linear-gradient(90deg, #efe3d8, #f5ece4); }
+.promo--left .promo__img {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 54%;
+  background: center 38% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+}
+.promo--left .promo__text { max-width: 48%; }
+.promo--left h3 { font-size: 1.45rem; }
+@media (max-width: 760px) {
+  .promo--left { flex-direction: column; justify-content: flex-start; }
+  .promo--left .promo__img { position: relative; display: block; flex: none; width: 100%; height: 230px;
+    background-position: 50% 35%;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .promo--left .promo__text { max-width: 100%; margin-top: -1.2rem; padding: 0 1.3rem 1.6rem; }
+}
