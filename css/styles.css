@@ -312,4 +312,4 @@ a { color: inherit; text-decoration: none; }
 .mega__feature span { font-family: var(--menu); font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; }
 
 /* ===== Títulos de sección: EB Garamond en mayúsculas ===== */
-.section-title { font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.9rem); text-transform: uppercase; letter-spacing: .05em; }
+.section-title { font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.1rem, 2.1vw, 1.5rem); text-transform: uppercase; letter-spacing: .04em; }
