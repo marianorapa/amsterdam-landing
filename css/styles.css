@@ -69,33 +69,28 @@ a { color: inherit; text-decoration: none; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; }
 
-/* ===== Hero: fotos fijas juntas (anchos distintos, claras y cálidas) ===== */
+/* ===== Hero: 3 fotos fijas juntas (la del medio, más grande), claras y cálidas ===== */
 .hero { position: relative; background: var(--bg-2); }
-.hero__grid { position: relative; display: grid; grid-template-columns: 1fr .85fr 1.35fr; grid-template-rows: minmax(0, 1fr); height: clamp(480px, min(54vw, 100svh), 760px); overflow: hidden; }
-.hero__right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; }
+.hero__grid { position: relative; display: grid; grid-template-columns: .8fr 1.5fr .8fr; grid-template-rows: minmax(0, 1fr); height: clamp(480px, min(54vw, 100svh), 760px); overflow: hidden; }
 .hero__photo { position: relative; margin: 0; overflow: hidden; background: var(--nude); min-width: 0; min-height: 0; }
 .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero__photo--tressa img { object-position: 55% 55%; }   /* que se vea el reloj */
-.hero__photo--mistral img { object-position: 48% 32%; }  /* que se vea el reloj */
-.hero__photo--familia { grid-column: 1 / 3; }
-/* acercamiento para que se luzcan los aritos de la nena y del bebé */
-.hero__photo--familia img { object-position: 50% 42%; transform: scale(1.22); transform-origin: 46% 46%; }
-.hero__photo--perlas img { object-position: 50% 40%; }
-.hero__photo--ch img { object-position: 50% 55%; }
+.hero__photo--mistral img { object-position: 48% 50%; }  /* que se vea el reloj */
+.hero__photo--familia img { object-position: 50% 35%; }  /* caras y aritos, y las cajitas abajo */
 /* capa clara y cálida desde abajo, solo bajo el título (no oscurece las fotos) */
 .hero__grid::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 57.8%; height: 55%; pointer-events: none;
-  background: linear-gradient(0deg, rgba(250, 244, 238, .94) 0%, rgba(250, 244, 238, .75) 38%, rgba(250, 244, 238, 0) 100%);
-  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+  content: ""; position: absolute; left: 0; bottom: 0; width: 74.2%; height: 42%; pointer-events: none;
+  background: linear-gradient(0deg, rgba(250, 244, 238, .94) 0%, rgba(250, 244, 238, .75) 40%, rgba(250, 244, 238, 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 75%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 75%, transparent 100%);
 }
 .hero__content {
-  position: absolute; left: 0; bottom: 0; width: 57.8%; z-index: 1;
+  position: absolute; left: 0; bottom: 0; width: 74.2%; z-index: 1;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 0 1.5rem 2.2rem; color: var(--brown-dark);
+  padding: 0 1.5rem 2rem; color: var(--brown-dark);
 }
 .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; margin-bottom: .5rem; color: var(--brown-dark); }
-.hero p { font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 1.2rem; color: var(--brown-dark); }
+.hero p { font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 1.1rem; color: var(--brown-dark); }
 .hero .btn { background: var(--nude); }
 .hero .btn:hover { background: var(--nude-2); }
 
@@ -367,14 +362,13 @@ a { color: inherit; text-decoration: none; }
 
 
 @media (max-width: 760px) {
-  /* celular: familia arriba, título, y después las demás fotos en pares */
+  /* celular: Mistral grande arriba, título, y después Tressa y la familia lado a lado */
   .hero { display: grid; grid-template-columns: 1fr 1fr; }
-  .hero__grid, .hero__right { display: contents; }
+  .hero__grid { display: contents; }
   .hero__grid::after { display: none; }
-  .hero__photo--familia { order: 1; grid-column: 1 / 3; aspect-ratio: 1 / 1; }
+  .hero__photo--mistral { order: 1; grid-column: 1 / 3; aspect-ratio: 4 / 5; }
   .hero__content { order: 2; grid-column: 1 / 3; position: static; width: auto; padding: 1.6rem 1rem 1.8rem; background: var(--bg); }
-  .hero__photo--perlas { order: 3; aspect-ratio: 1 / 1; }
-  .hero__photo--ch { order: 4; aspect-ratio: 1 / 1; }
-  .hero__photo--tressa { order: 5; aspect-ratio: 3 / 4; }
-  .hero__photo--mistral { order: 6; aspect-ratio: 3 / 4; }
+  .hero__photo--tressa { order: 3; aspect-ratio: 3 / 4; }
+  .hero__photo--familia { order: 4; aspect-ratio: 3 / 4; }
+  .hero__photo--mistral img { object-position: 48% 42%; }
 }
