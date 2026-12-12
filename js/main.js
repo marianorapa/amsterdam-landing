@@ -473,28 +473,6 @@ function makeDots(container, count, onClick) {
   });
 }
 
-// Hero
-(() => {
-  const hero = document.querySelector(".hero");
-  const slides = [...hero.querySelectorAll(".hero__slide")];
-  let i = 0;
-  let timer;
-  const dots = makeDots(hero.querySelector(".hero__dots"), slides.length, (n) => go(n, true));
-  function go(n, user) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
-    dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
-    if (user) restart();
-  }
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => go(i + 1), 6000);
-  }
-  onSwipe(hero, () => go(i + 1, true), () => go(i - 1, true));
-  go(0);
-  restart();
-})();
-
 // Reseñas
 (() => {
   const track = document.getElementById("reviews-track");
