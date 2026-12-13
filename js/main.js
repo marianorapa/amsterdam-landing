@@ -384,14 +384,20 @@ route();
   let closeTimer;
 
   // Cada fila es un link a su vista "ver todo"; las que tienen hijos se despliegan con hover
-  const rows = (nodes, ids) =>
+  // Foto de cada fila: la de su tarjeta en la home; si no tiene, la de su categoría padre
+  const imgFor = (path, parentImg, n) => {
+    const card = HOME_CARDS.find((c) => c.ruta.join("/") === path.join("/"));
+    return (card && card.img) || n.img || parentImg || "";
+  };
+  const rows = (nodes, ids, parentImg = "") =>
     nodes
       .map((n) => {
         const path = [...ids, n.id];
-        if (!n.hijos) return `<li><a class="mega__row" href="${catHash(path)}">${n.nombre}</a></li>`;
-        return `<li class="mega__node" ${ids.length === 0 ? `data-img="${n.img || ""}"` : ""}>
+        const im = imgFor(path, parentImg, n);
+        if (!n.hijos) return `<li data-img="${im}"><a class="mega__row" href="${catHash(path)}">${n.nombre}</a></li>`;
+        return `<li class="mega__node" data-img="${im}">
           <a class="mega__row" href="${catHash(path)}">${n.nombre}<i aria-hidden="true">+</i></a>
-          <div class="mega__sub"><ul>${rows(n.hijos, path)}</ul></div>
+          <div class="mega__sub"><ul>${rows(n.hijos, path, im)}</ul></div>
         </li>`;
       })
       .join("");
@@ -436,8 +442,8 @@ route();
       const li = row.parentElement;
       li.parentElement.querySelectorAll(":scope > .mega__node.is-open").forEach((o) => o !== li && closeNode(o));
       if (li.classList.contains("mega__node")) li.classList.add("is-open");
-      const top = row.closest(".mega__list > li");
-      if (top && top.dataset.img && !img.src.endsWith(top.dataset.img)) img.src = top.dataset.img;
+      const cur = row.parentElement;
+      if (cur.dataset.img && !img.src.endsWith(cur.dataset.img)) img.src = cur.dataset.img;
     }, 110);
   });
   list.addEventListener("mouseleave", () => clearTimeout(nodeTimer));
