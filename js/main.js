@@ -78,6 +78,8 @@ const PRODUCTS = {
   // Abridores: Lili y Plata 925 sin productos por ahora ([] = vacío, no muestra ejemplos)
   "abridores/ch": [
     { nombre: "Modelo 181 · Blanco", img: "img/productos/ch-181-blanco.png", url: "https://meli.la/2wN1jWL" },
+    { nombre: "Modelo 181 · Rosa", img: "img/productos/ch-181-rosa.png", url: "https://meli.la/2wN1jWL" },
+    { nombre: "Modelo 181 · Celeste", img: "img/productos/ch-181-celeste.png", url: "https://meli.la/2wN1jWL" },
   ],
   "abridores/lili": [],
   "abridores/plata-925": [],
