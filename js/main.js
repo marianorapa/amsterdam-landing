@@ -79,7 +79,7 @@ const PRODUCTS = {
   "abridores/ch": [
     { nombre: "Modelo 181 · Blanco", img: "img/productos/ch-181-blanco.png", url: "https://meli.la/2wN1jWL" },
     { nombre: "Modelo 181 · Rosa", img: "img/productos/ch-181-rosa.png", url: "https://meli.la/2wN1jWL" },
-    { nombre: "Modelo 181 · Celeste", img: "img/productos/ch-181-celeste.png", url: "https://meli.la/2wN1jWL" },
+    { nombre: "Modelo 181 · Celeste", img: "img/productos/ch-181-celeste.png", url: "https://articulo.mercadolibre.com.ar/MLA-771814563-abridores-de-oro-18kt-marca-ch-grifa-181-amsterdamarg--_JM?attributes=EARRING_COLOR:Q2VsZXN0ZQ%3D%3D&quantity=1&picker=true&matt_tool=89488245&ua=9H8kDn1w_MOhYRcfPJp1XSNrqacNL8N-OWRiin0zlSrzeU4" },
   ],
   "abridores/lili": [],
   "abridores/plata-925": [],
