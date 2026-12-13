@@ -74,7 +74,14 @@ const HOME_CARDS = [
      { nombre: "Casio MTP-1302", precio: "$ 85.000", img: "img/productos/mtp-1302.jpg", url: "https://articulo.mercadolibre.com.ar/..." },
    ],
 */
-const PRODUCTS = {};
+const PRODUCTS = {
+  // Abridores: Lili y Plata 925 sin productos por ahora ([] = vacío, no muestra ejemplos)
+  "abridores/ch": [
+    { nombre: "Modelo 181 · Blanco", img: "img/productos/ch-181-blanco.png", url: "https://meli.la/2wN1jWL" },
+  ],
+  "abridores/lili": [],
+  "abridores/plata-925": [],
+};
 
 /* ========================================================= */
 
@@ -123,7 +130,7 @@ function placeholdersFor(node, tag) {
 
 function productsFor(node, ids, tag) {
   const key = ids.join("/");
-  if (PRODUCTS[key]) return PRODUCTS[key].map((p) => ({ ...p, tag }));
+  if (PRODUCTS[key]) return PRODUCTS[key].map((p) => ({ ...p, tag }));  // incluye [] (sin productos)
   if (!node.hijos) return placeholdersFor(node, tag);
   return node.hijos.flatMap((h) => productsFor(h, [...ids, h.id], h.nombre).slice(0, 4));
 }
@@ -181,7 +188,9 @@ function renderCatalog(ids) {
     const items = productsFor(node, ids, null);
     body =
       chips +
-      `<div class="prod-grid">${items
+      (items.length === 0
+        ? `<p class="catalog__empty">Estamos cargando los modelos de esta sección. ¡Pronto vas a verlos acá!</p>`
+        : `<div class="prod-grid">${items
         .map(
           (p) => `
         <article class="prod">
@@ -191,12 +200,12 @@ function renderCatalog(ids) {
           <div class="prod__info">
             ${p.tag ? `<small>${p.tag}</small>` : ""}
             <h3>${p.nombre}</h3>
-            <p class="prod__price">${p.precio || ""}</p>
+            ${p.precio ? `<p class="prod__price">${p.precio}</p>` : ""}
             <a class="btn btn--small" href="${hasMl() ? p.url || MERCADO_LIBRE_URL : "#/catalogo"}" ${hasMl() ? 'target="_blank" rel="noopener"' : ""}title="Comprar en Mercado Libre">Comprar <span aria-hidden="true">→</span></a>
           </div>
         </article>`
         )
-        .join("")}</div>`;
+        .join("")}</div>`);
   }
 
   catalogContent.innerHTML = `
