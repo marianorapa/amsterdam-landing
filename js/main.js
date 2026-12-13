@@ -134,6 +134,7 @@ function placeholdersFor(node, tag) {
     nombre: `${node.nombre} · Modelo ${i + 1}`,
     precio: "$ 00.000",
     tag,
+    ph: true,
   }));
 }
 
@@ -141,7 +142,11 @@ function productsFor(node, ids, tag) {
   const key = ids.join("/");
   if (PRODUCTS[key]) return PRODUCTS[key].map((p) => ({ ...p, tag }));  // incluye [] (sin productos)
   if (!node.hijos) return placeholdersFor(node, tag);
-  return node.hijos.flatMap((h) => productsFor(h, [...ids, h.id], h.nombre).slice(0, 4));
+  // Reales: todos. Ejemplos ("Modelo N"): solo 4 por subcategoría.
+  return node.hijos.flatMap((h) => {
+    const list = productsFor(h, [...ids, h.id], h.nombre);
+    return list.some((p) => p.ph) ? list.slice(0, 4) : list;
+  });
 }
 
 /* ---------- Home: tarjetas de categorías ---------- */
