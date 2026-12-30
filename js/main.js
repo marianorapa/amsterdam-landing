@@ -272,26 +272,27 @@ route();
   let level = [];
   let busy = false;
 
-  // Tocar el nombre navega a esa vista; el chevron › baja al siguiente nivel
+  // Con subcategorías: tocar la fila baja al siguiente nivel (no navega). Sin subcategorías: es un link.
   const link = (label, href) => `<li><a class="drawer__item" href="${href}">${label}</a></li>`;
-  const drill = (label, href, key) =>
-    `<li class="drawer__row"><a class="drawer__item" href="${href}">${label}</a><button type="button" class="drawer__more" data-drill="${key}" aria-label="Ver subcategorías de ${label}">›</button></li>`;
+  const drill = (label, key) =>
+    `<li><button type="button" class="drawer__item" data-drill="${key}">${label}<i aria-hidden="true">›</i></button></li>`;
+  const seeAll = (href) => `<li><a class="drawer__item drawer__item--all" href="${href}">Ver todo</a></li>`;
 
   function itemsFor(lv) {
     if (lv.length === 0) {
-      return [link("Inicio", "#inicio"), drill("Catálogo", "#/catalogo", "catalogo"), link("Sobre nosotros", "#nosotros"), link("Contacto", "#contacto")].join("");
+      return [link("Inicio", "#inicio"), drill("Catálogo", "catalogo"), link("Sobre nosotros", "#nosotros"), link("Contacto", "#contacto")].join("");
     }
     const ids = lv.slice(1);
     if (ids.length === 0) {
-      return CATALOG.map((c) => (c.hijos ? drill(c.nombre, catHash([c.id]), c.id) : link(c.nombre, catHash([c.id])))).join("");
+      return seeAll(catHash([])) + CATALOG.map((c) => (c.hijos ? drill(c.nombre, c.id) : link(c.nombre, catHash([c.id])))).join("");
     }
     const r = resolve(ids);
     if (!r) return "";
     const node = r.nodes[r.nodes.length - 1];
-    return (node.hijos || [])
+    return seeAll(catHash(ids)) + (node.hijos || [])
       .map((h) => {
         const p = [...ids, h.id];
-        return h.hijos ? drill(h.nombre, catHash(p), p.join("/")) : link(h.nombre, catHash(p));
+        return h.hijos ? drill(h.nombre, p.join("/")) : link(h.nombre, catHash(p));
       })
       .join("");
   }
@@ -374,7 +375,7 @@ route();
   });
 })();
 
-/* ---------- Panel de catálogo en compu (se abre con hover) ---------- */
+/* ---------- Panel de catálogo en compu (se abre con hover o click) ---------- */
 (() => {
   const header = document.querySelector(".header");
   const mega = document.getElementById("mega");
@@ -383,7 +384,7 @@ route();
   const img = document.getElementById("mega-img");
   let closeTimer;
 
-  // Cada fila es un link a su vista "ver todo"; las que tienen hijos se despliegan con hover
+  // Las filas con hijos se despliegan con hover o click y no navegan (para eso está "Ver todo"); el resto son links
   // Foto de cada fila: la de su tarjeta en la home; si no tiene, la de su categoría padre
   const imgFor = (path, parentImg, n) => {
     const card = HOME_CARDS.find((c) => c.ruta.join("/") === path.join("/"));
@@ -396,8 +397,8 @@ route();
         const im = imgFor(path, parentImg, n);
         if (!n.hijos) return `<li data-img="${im}"><a class="mega__row" href="${catHash(path)}">${n.nombre}</a></li>`;
         return `<li class="mega__node" data-img="${im}">
-          <a class="mega__row" href="${catHash(path)}">${n.nombre}<i aria-hidden="true">+</i></a>
-          <div class="mega__sub"><ul>${rows(n.hijos, path, im)}</ul></div>
+          <button type="button" class="mega__row" aria-expanded="false">${n.nombre}<i aria-hidden="true">+</i></button>
+          <div class="mega__sub"><ul><li data-img="${im}"><a class="mega__row mega__row--all" href="${catHash(path)}">Ver todo</a></li>${rows(n.hijos, path, im)}</ul></div>
         </li>`;
       })
       .join("");
@@ -421,34 +422,67 @@ route();
     closeTimer = setTimeout(close, 180);
   };
 
-  const closeNode = (li) =>
-    [li, ...li.querySelectorAll(".mega__node.is-open")].forEach((x) => x.classList.remove("is-open"));
+  const setNode = (li, on) => {
+    li.classList.toggle("is-open", on);
+    li.querySelector(":scope > .mega__row").setAttribute("aria-expanded", String(on));
+  };
+  const closeNode = (li) => [li, ...li.querySelectorAll(".mega__node.is-open")].forEach((x) => setNode(x, false));
+  // Marca la fila como actual: cierra las hermanas, despliega la suya y cambia la foto
+  const showRow = (li) => {
+    li.parentElement.querySelectorAll(":scope > .mega__node.is-open").forEach((o) => o !== li && closeNode(o));
+    if (li.classList.contains("mega__node")) setNode(li, true);
+    if (li.dataset.img && !img.src.endsWith(li.dataset.img)) img.src = li.dataset.img;
+  };
 
   toggle.addEventListener("mouseenter", open);
-  toggle.addEventListener("focus", open);
+  // Click en "Catálogo": despliega el panel. Con mouse nunca lo cierra (el hover ya lo abrió);
+  // con touch o teclado, un segundo toque lo cierra.
+  let wasOpen = false; // estado antes del toque, que también dispara mouseenter
+  toggle.addEventListener("pointerdown", () => (wasOpen = mega.classList.contains("is-open")));
+  toggle.addEventListener("click", (e) => {
+    if (e.detail === 0) wasOpen = mega.classList.contains("is-open"); // teclado
+    if (wasOpen && e.pointerType !== "mouse") close();
+    else open();
+  });
+  document.addEventListener("pointerdown", (e) => !header.contains(e.target) && close());
   header.addEventListener("mouseenter", () => clearTimeout(closeTimer));
   header.addEventListener("mouseleave", closeSoon);
   // Al pasar por otro item del menú, se cierra
   document.querySelectorAll(".nav > a:not(#mega-toggle), .logo, .header__cart").forEach((el) => el.addEventListener("mouseenter", close));
 
   // Hover en una fila: abre su submenú y cierra los hermanos abiertos
+  // Al cerrarse una hermana las filas se corren: si el mouse casi no se movió desde
+  // el último despliegue, la fila que quedó debajo no cuenta como hover.
   let nodeTimer;
+  let pos = { x: 0, y: 0 };
+  let anchor = null;
+  list.addEventListener("mousemove", (e) => (pos = { x: e.clientX, y: e.clientY }));
   list.addEventListener("mouseover", (e) => {
     const row = e.target.closest(".mega__row");
     if (!row) return;
+    if (anchor && Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) < 8) return;
     clearTimeout(nodeTimer);
     // pequeño retraso para no abrir/cerrar al cruzar filas rápido
     nodeTimer = setTimeout(() => {
-      const li = row.parentElement;
-      li.parentElement.querySelectorAll(":scope > .mega__node.is-open").forEach((o) => o !== li && closeNode(o));
-      if (li.classList.contains("mega__node")) li.classList.add("is-open");
-      const cur = row.parentElement;
-      if (cur.dataset.img && !img.src.endsWith(cur.dataset.img)) img.src = cur.dataset.img;
+      anchor = pos;
+      showRow(row.parentElement);
     }, 110);
   });
-  list.addEventListener("mouseleave", () => clearTimeout(nodeTimer));
+  list.addEventListener("mouseleave", () => {
+    clearTimeout(nodeTimer);
+    anchor = null;
+  });
 
-  list.addEventListener("click", (e) => e.target.closest("a") && close());
+  list.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return close(); // navega y cierra
+    const row = e.target.closest(".mega__row");
+    if (!row) return;
+    clearTimeout(nodeTimer);
+    anchor = { x: e.clientX, y: e.clientY };
+    const li = row.parentElement;
+    if (e.pointerType !== "mouse" && li.classList.contains("is-open")) closeNode(li);
+    else showRow(li);
+  });
   mega.querySelector(".mega__feature").addEventListener("click", close);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && mega.classList.contains("is-open")) {

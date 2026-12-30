@@ -33,4 +33,4 @@ Landing estática (HTML/CSS/JS, sin build) publicada con GitHub Pages.
 
 ## Navegación
 
-Todo es una sola página sin recargar. En celular, el menú lateral (hamburguesa) baja por niveles: Catálogo > Categoría > Subcategoría. En compu, "Catálogo" abre un panel con las categorías en acordeón (+ / ×) y una foto a la derecha. Cada pantalla tiene su link propio, por ejemplo `#/catalogo/relojes-hombre/digitales`, y el botón "atrás" del navegador funciona.
+Todo es una sola página sin recargar. En celular, el menú lateral (hamburguesa) baja por niveles: Catálogo > Categoría > Subcategoría. En compu, "Catálogo" abre un panel con las categorías en acordeón (+ / ×) y una foto a la derecha. Lo que tiene submenú se despliega y no navega; para ver la categoría completa está "Ver todo". Cada pantalla tiene su link propio, por ejemplo `#/catalogo/relojes-hombre/digitales`, y el botón "atrás" del navegador funciona.
