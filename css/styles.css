@@ -294,7 +294,8 @@ a { color: inherit; text-decoration: none; }
 .mega__node.is-open > .mega__row i { transform: rotate(45deg); }
 .mega__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
 .mega__node.is-open > .mega__sub { grid-template-rows: 1fr; }
-.mega__sub > ul { overflow: hidden; padding-left: 1rem; }
+.mega__sub > ul { overflow: hidden; padding-left: 1rem; visibility: hidden; transition: visibility .28s; }
+.mega__node.is-open > .mega__sub > ul { visibility: inherit; }
 .mega__sub .mega__row { font-size: 1.05rem; padding: .35rem 0; opacity: .9; }
 .mega__row--all { font-style: italic; }
 .mega__feature { position: relative; display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--shadow); max-height: 340px; justify-self: end; width: 100%; }
@@ -319,12 +320,6 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Títulos de sección: EB Garamond en mayúsculas ===== */
 .section-title { font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.1rem, 2.1vw, 1.5rem); text-transform: uppercase; letter-spacing: .04em; }
-
-/* ===== Drawer: nombre + chevron ===== */
-.drawer__row { display: flex; border-bottom: 1px solid var(--bg-2); }
-.drawer__row .drawer__item { border-bottom: 0; flex: 1; }
-.drawer__more { background: none; border: 0; border-left: 1px solid var(--bg-2); width: 58px; font-size: 1.6rem; color: var(--brown); cursor: pointer; }
-.drawer__more:hover { background: var(--bg-2); }
 
 /* ===== Panel de catálogo: plano, sin sombras ===== */
 .mega { box-shadow: none; }
